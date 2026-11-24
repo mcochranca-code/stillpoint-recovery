@@ -43,7 +43,7 @@ export const DailyCheckIn = forwardRef<HTMLElement, { daysInRecovery?: number }>
       const firstTerm = ids.map((id) => getEmotionTerm(id)).find(Boolean);
       setActiveGroupId(firstTerm?.parent ?? null);
       setActiveWordId(ids[0] ?? null);
-      setResponses(Object.fromEntries(ids.map((id) => [id, 'fits'])));
+      setResponses({});
     }).catch(() => {
       if (active) notify('Your saved check-in could not be opened. Check browser storage and try again.');
     }).finally(() => { if (active) setReady(true); });
@@ -57,7 +57,7 @@ export const DailyCheckIn = forwardRef<HTMLElement, { daysInRecovery?: number }>
   const selectedLabels = selectedWords.map((id) => getEmotionTerm(id)?.label).filter((label): label is string => Boolean(label));
   const activeGroup = emotionGroups.find((group) => group.id === activeGroupId);
   const activeTerm = activeWordId ? getEmotionTerm(activeWordId) : undefined;
-  const allWordsReviewed = selectedWords.length > 0 && selectedWords.every((id) => Boolean(responses[id]));
+  const hasUnansweredWords = selectedWords.some((id) => !responses[id]);
   const needsPause = selectedWords.some((id) => heavyMoods.has(getEmotionTerm(id)?.parent ?? 'steady'));
   const savedIds = storedEmotionIds(todayCheckIn?.tags ?? [], todayCheckIn?.mood);
   const hasChanges = !todayCheckIn || todayCheckIn.mood !== selectedMood || savedIds.join('|') !== selectedWords.join('|');
@@ -88,7 +88,7 @@ export const DailyCheckIn = forwardRef<HTMLElement, { daysInRecovery?: number }>
   }
 
   async function saveCheckIn() {
-    if (!selectedMood || !allWordsReviewed || saving) return;
+    if (!selectedMood || saving) return;
     setSaving(true);
     try {
       const { entry, created } = await saveDailyCheckIn(selectedMood, new Date(), selectedWords);
@@ -166,7 +166,7 @@ export const DailyCheckIn = forwardRef<HTMLElement, { daysInRecovery?: number }>
           {selectedWords.map((id) => {
             const term = getEmotionTerm(id);
             if (!term) return null;
-            return <button key={id} type="button" className={`filter-chip${activeWordId === id ? ' selected' : ''}`} aria-pressed={activeWordId === id} onClick={() => { setActiveGroupId(term.parent); setActiveWordId(id); }}>{term.label} <span className="emotion-response-mark" aria-label={responses[id] === 'fits' ? 'Fits for now' : responses[id] === 'unsure' ? 'Still exploring' : 'Needs your response'}>{responses[id] === 'fits' ? '✓' : responses[id] === 'unsure' ? '·' : ''}</span></button>;
+            return <button key={id} type="button" className={`filter-chip${activeWordId === id ? ' selected' : ''}`} aria-pressed={activeWordId === id} onClick={() => { setActiveGroupId(term.parent); setActiveWordId(id); }}>{term.label} <span className="emotion-response-mark" aria-label={responses[id] === 'fits' ? 'Fits for now' : responses[id] === 'unsure' ? 'Still exploring' : 'Not answered (optional)'}>{responses[id] === 'fits' ? '✓' : responses[id] === 'unsure' ? '·' : ''}</span></button>;
           })}
         </div>
         {activeTerm && selectedWords.includes(activeTerm.id) && <section className="emotion-definition" aria-live="polite" aria-labelledby="emotion-definition-title">
@@ -182,16 +182,16 @@ export const DailyCheckIn = forwardRef<HTMLElement, { daysInRecovery?: number }>
         </section>}
       </div>}
 
-      <p className="emotion-support-note">You are the authority on what you feel. You can choose more than one word, keep it uncertain, or leave it here.</p>
+      <p className="emotion-support-note">You are the authority on what you feel. Pair up to three words, answer the prompt or leave it open, and save whenever you’re ready.</p>
       <div className="daily-check-in__next action-row">
-        <button type="button" className="button button-primary" disabled={!ready || saving || !hasChanges || !selectedMood || !allWordsReviewed} aria-busy={saving || undefined} onClick={() => void saveCheckIn()}>
+        <button type="button" className="button button-primary" disabled={!ready || saving || !hasChanges || !selectedMood} aria-busy={saving || undefined} onClick={() => void saveCheckIn()}>
           <Check size={15} aria-hidden="true" /> {saving ? 'Saving…' : todayCheckIn ? 'Update today’s check-in' : 'Save today’s check-in'}
         </button>
         {needsPause && <Link to="/reset" className="button button-secondary button-small"><Wind size={14} aria-hidden="true" /> Take a 90-second pause</Link>}
-        {journalState && allWordsReviewed && <Link to="/journal" state={journalState} className="button button-quiet button-small"><BookOpen size={14} aria-hidden="true" /> Write a reflection, if it helps</Link>}
+        {journalState && <Link to="/journal" state={journalState} className="button button-quiet button-small"><BookOpen size={14} aria-hidden="true" /> Write a reflection, if it helps</Link>}
       </div>
       {!ready && <p className="fine-print" role="status">Opening today’s private check-in…</p>}
-      {ready && selectedWords.length > 0 && !allWordsReviewed && <p className="fine-print">Choose how each selected word feels to you before saving. You can leave it uncertain.</p>}
+      {ready && selectedWords.length > 0 && hasUnansweredWords && <p className="fine-print">The fit question is optional. Save these words now, or answer it first.</p>}
     </section>
   );
 });

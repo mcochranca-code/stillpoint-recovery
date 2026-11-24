@@ -42,6 +42,23 @@ afterEach(async () => {
 });
 
 describe('Daily Check-In emotional vocabulary', () => {
+  it('saves selected emotion words without requiring a response to the fit question', async () => {
+    renderCheckIn();
+    const sad = await screen.findByRole('button', { name: 'Sad' });
+    await waitFor(() => expect(sad).toBeEnabled());
+
+    fireEvent.click(sad);
+    fireEvent.click(screen.getByRole('button', { name: 'Depressed' }));
+    expect(screen.getByText('The fit question is optional. Save these words now, or answer it first.')).toBeInTheDocument();
+
+    const save = screen.getByRole('button', { name: 'Save today’s check-in' });
+    expect(save).toBeEnabled();
+    fireEvent.click(save);
+    await waitFor(async () => expect((await getTodayCheckIn())?.tags).toEqual([
+      'daily-check-in', 'feeling:sad', 'feeling:depressed',
+    ]));
+  });
+
   it('offers definitions, keeps uncertainty, saves up to three words locally, and hands off an optional reflection', async () => {
     renderCheckIn();
     const sad = await screen.findByRole('button', { name: 'Sad' });
