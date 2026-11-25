@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stillpoint Recovery — GitHub preview</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("../../site/fonts/inter-latin-var-normal.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Fraunces;
+      src: url("../../site/fonts/fraunces-latin-var-normal.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --forest: #174638;
+      --forest-2: #245b49;
+      --sage: #738d7f;
+      --paper: #f7f5ec;
+      --cream: #fffdf7;
+      --gold: #d3aa61;
+      --ink: #173d33;
+      --muted: #62756b;
+      --line: rgba(23, 70, 56, .16);
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 1200px; height: 675px; margin: 0; overflow: hidden; }
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 10% 4%, rgba(234, 223, 186, .38), transparent 28%),
+        radial-gradient(ellipse at 84% 82%, rgba(198, 218, 202, .55), transparent 29%),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .orbit {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      right: -175px;
+      top: -200px;
+      border: 1px solid rgba(23, 70, 56, .08);
+      border-radius: 50%;
+    }
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border: 1px solid rgba(23, 70, 56, .08);
+      border-radius: 50%;
+    }
+    main {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 365px;
+      height: 100%;
+      padding: 42px 66px 38px 72px;
+      gap: 38px;
+    }
+    .copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+    .brand img { width: 44px; height: 44px; }
+    .brand-name { font: 700 24px/1 Fraunces, Georgia, serif; letter-spacing: -.03em; }
+    .brand-note { margin-top: 5px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow { color: var(--forest-2); font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1 {
+      max-width: 650px;
+      margin: 13px 0 14px;
+      font: 500 64px/.99 Fraunces, Georgia, serif;
+      letter-spacing: -.055em;
+      color: var(--forest);
+    }
+    .dek { max-width: 620px; margin: 0; color: #566d61; font-size: 17px; line-height: 1.55; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+    .pill {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      background: rgba(255, 253, 247, .77);
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rule { width: 100%; height: 1px; margin: 25px 0 17px; background: var(--line); }
+    .range-label { margin: 0 0 11px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 10px; }
+    .metric {
+      min-height: 94px;
+      padding: 13px 14px 11px;
+      border: 1px solid rgba(23, 70, 56, .13);
+      border-radius: 15px;
+      background: rgba(255, 253, 247, .78);
+      box-shadow: 0 7px 18px rgba(40, 70, 54, .035);
+    }
+    .metric strong { display: block; color: var(--forest); font: 600 29px/1 Fraunces, Georgia, serif; letter-spacing: -.04em; }
+    .metric span { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.35; font-weight: 650; }
+    .footnote { margin: 14px 0 0; color: #69796f; font-size: 9px; line-height: 1.4; }
+    .product { position: relative; display: flex; align-items: center; justify-content: center; }
+    .sun {
+      position: absolute;
+      width: 232px;
+      height: 232px;
+      top: 56px;
+      right: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%, rgba(238, 207, 139, .86), rgba(219, 187, 121, .20) 69%, transparent 70%);
+      filter: blur(.3px);
+    }
+    .phone {
+      position: relative;
+      width: 286px;
+      height: 590px;
+      padding: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 63, 52, .12);
+      border-radius: 32px;
+      background: #fffefa;
+      box-shadow: 0 26px 65px rgba(40, 68, 54, .20), 0 5px 12px rgba(40, 68, 54, .08);
+      transform: rotate(2deg);
+    }
+    .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; }
+    .device-label {
+      position: absolute;
+      right: -8px;
+      bottom: 8px;
+      padding: 10px 13px;
+      border: 1px solid rgba(23, 70, 56, .12);
+      border-radius: 13px;
+      background: rgba(255, 253, 247, .94);
+      color: var(--forest);
+      box-shadow: 0 8px 23px rgba(40, 68, 54, .10);
+      font-size: 10px;
+      line-height: 1.35;
+      font-weight: 750;
+      transform: rotate(-2deg);
+    }
+    .device-label small { display: block; color: var(--muted); font-size: 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <main>
+    <section class="copy" aria-label="Stillpoint Recovery product overview">
+      <div class="brand">
+        <img src="../../public/assets/branding/app-icon.svg" alt="">
+        <div><div class="brand-name">Stillpoint</div><div class="brand-note">Recovery · one day at a time</div></div>
+      </div>
+      <div class="eyebrow">A private place to begin again</div>
+      <h1>Recovery,<br>on your terms.</h1>
+      <p class="dek">A local-first companion for naming what’s here, finding a gentle practice, and choosing one next step—without turning recovery into a score.</p>
+      <div class="pill-row" aria-label="Product principles">
+        <span class="pill">No account required</span>
+        <span class="pill">No forced streaks</span>
+        <span class="pill">Offline-ready after install</span>
+      </div>
+      <div class="rule"></div>
+      <p class="range-label">Range in the product · not measures of people</p>
+      <div class="metrics" aria-label="Verified product catalog counts">
+        <div class="metric"><strong>68</strong><span>nuanced feeling<br>words</span></div>
+        <div class="metric"><strong>10</strong><span>gentle guided<br>practices</span></div>
+        <div class="metric"><strong>15</strong><span>color palettes<br>and themes</span></div>
+      </div>
+      <p class="footnote">12 broad feeling families · Pair up to three words · Core recovery records stay on this device by default.</p>
+    </section>
+    <section class="product" aria-label="Real sample screen from the Stillpoint app">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="phone"><img src="../media/01-today.png" alt="Stillpoint Today screen shown in an illustrative sample profile"></div>
+      <div class="device-label">A real app screen<small>Illustrative sample data only</small></div>
+    </section>
+  </main>
+</body>
+</html>

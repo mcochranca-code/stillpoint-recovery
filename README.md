@@ -1,115 +1,70 @@
-<div align="center">
-  <img src="public/assets/branding/app-icon.svg" alt="Stillpoint Recovery mark" width="76" height="76">
-  <h1>Stillpoint Recovery</h1>
-  <p><strong>A private recovery companion for feelings that are layered, changing, or hard to name. No account. Personal reflections stay on this device.</strong></p>
-  <p>Start with a broad feeling, explore gentle definitions for words such as melancholy, apathetic, or bored, and hold up to three feelings together—or leave a word uncertain. A journal prompt is there if writing helps, alongside readings you choose, meditation, and local meeting samples. One day at a time.</p>
-  <p>
-    <a href="https://stillpoint-recovery.vercel.app/"><strong>▶ Open the live app</strong></a>
-    &nbsp; · &nbsp;
-    <a href="https://stillpoint-mcvk9f6m.manus.space/">Manus app</a>
-    &nbsp; · &nbsp;
-    <a href="#install-on-your-phone">Install on your phone</a>
-    &nbsp; · &nbsp;
-    <a href="#our-privacy-promise">Privacy promise</a>
-    &nbsp; · &nbsp;
-    <a href="docs/marketing/one-pager.md">One-pager for programs</a>
-    &nbsp; · &nbsp;
-    <a href="#quick-start">Run it locally</a>
-  </p>
-</div>
+<p align="center"><img src="docs/marketing/github-preview.png" alt="Stillpoint Recovery: a local-first companion for emotional clarity and gentle practices, with a real sample app screen and counts of its feeling vocabulary, meditations, and theme palettes" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/ci.yml"><img src="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://stillpoint-recovery.vercel.app/"><strong>Open the live app</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://stillpoint-mcvk9f6m.manus.space/">Open the Manus app</a>
+  &nbsp; · &nbsp;
+  <a href="#install-on-your-phone">Install on your phone</a>
+  &nbsp; · &nbsp;
+  <a href="#our-privacy-promise">See the privacy model</a>
+  &nbsp; · &nbsp;
+  <a href="docs/marketing/one-pager.md">Program overview</a>
+  &nbsp; · &nbsp;
+  <a href="#quick-start">Run it locally</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/ci.yml"><img src="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/ci.yml/badge.svg" alt="Continuous integration status"></a>
   <a href="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/coverage.yml"><img src="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/coverage.yml/badge.svg" alt="Test coverage workflow status"></a>
   <a href="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/accessibility.yml"><img src="https://github.com/mcochranca-code/stillpoint-recovery/actions/workflows/accessibility.yml/badge.svg" alt="Accessibility workflow status"></a>
-  <a href="https://stillpoint-recovery.vercel.app/"><img src="https://img.shields.io/github/deployments/mcochranca-code/stillpoint-recovery/production?label=vercel&logo=vercel" alt="Vercel production deployment status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a>
-  <a href="docs/wiki/Home.md"><img src="https://img.shields.io/badge/project-wiki-blue.svg" alt="Project wiki"></a>
+  <a href="https://stillpoint-recovery.vercel.app/"><img src="https://img.shields.io/github/deployments/mcochranca-code/stillpoint-recovery/production?label=production&logo=vercel" alt="Production deployment status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-245b49.svg" alt="MIT License"></a>
+  <a href="docs/wiki/Home.md"><img src="https://img.shields.io/badge/project-wiki-738d7f.svg" alt="Project wiki"></a>
 </p>
 
-## Screenshots
+## Recovery, without the scorecard.
 
-<table>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/media/01-today.png" alt="Today screen: a day counter reading 97 days in recovery, a ring showing 53 percent of the way to the next milestone, and the next charm, Year of Growth" width="240">
-      <p><strong>Today</strong><br><sub>Time you have chosen for yourself.</sub></p>
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/media/02-reflection.png" alt="A daily reading from the Christian tradition with a scripture passage, a short reflection, something to carry with you, and a note explaining why this reading was chosen" width="240">
-      <p><strong>Your reading</strong><br><sub>From the traditions you choose.</sub></p>
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/media/03-meditation.png" alt="Meditation studio with 2, 5, 10 and 20 minute lengths and a list of practices starting with Calm Breathing and Box Breathing" width="240">
-      <p><strong>Meditation studio</strong><br><sub>Stop, pause, or return any time.</sub></p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/media/04-progress.png" alt="Progress path from the start date to the six-month milestone, a week of practice shown as dots, and recently earned charms" width="240">
-      <p><strong>Your path</strong><br><sub>Quiet days are part of the path too.</sub></p>
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/media/05-privacy.png" alt="Journal labelled private writing space, stored on this device, with search, an export button and one emotional check-in entry" width="240">
-      <p><strong>Private journal</strong><br><sub>Stored on this device.</sub></p>
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/media/06-dark.png" alt="The Today screen in the dark appearance" width="240">
-      <p><strong>Dark appearance</strong><br><sub>Easy on the eyes at night.</sub></p>
-    </td>
-  </tr>
-</table>
+Recovery can be hard to describe in a single word—or a streak. **Stillpoint is a private, local-first companion for making room for the feeling you have, the practice that helps, and the next choice you want to make.**
 
-<p align="center"><sub>Screens use illustrative sample values from a fresh test profile. No personal recovery information is shown. Captured with <code>pnpm screenshots</code>.</sub></p>
+Begin without an account or recovery date. Explore an emotional check-in at your own pace, save a word without having to explain it, and use the journal only if writing helps. A quiet day does not break anything.
 
-<p align="center"><sub>More screens: <a href="docs/media/library.webp">Library</a> · <a href="docs/media/settings.webp">Settings, palettes, and accessibility</a></sub></p>
+## A different product thesis
 
-## See it in motion
+| Name the feeling | Practice without pressure | Keep recovery personal |
+| --- | --- | --- |
+| Start broad, read a plain-language definition, pair up to three words, and leave any response open. No diagnosis or “right” answer. | Choose a reflection, a gentle meditation, or a short grounding pause. No leaderboard, forced streak, or promise that a feeling will disappear. | Journals, recovery dates, check-ins, and sessions live in this browser on this device by default. No account, ads, or in-app analytics. |
 
-<p align="center">
-  <a href="https://stillpoint-recovery.vercel.app"><img src="docs/media/walkthrough.webp" alt="A 30-second silent tour of Stillpoint on a phone, using sample data: the Today screen with 97 days in recovery and the next milestone, the day's reflection, the Meditation studio, the Progress path with a week of practice and recently earned charms, the Journal marked as stored on this device, and the Today screen again in dark mode" width="300"></a>
-</p>
+### Product range, not personal metrics
 
-<p align="center"><sub>A calm, silent tour with sample data. Tap it to open the live app. The same video is in the app on the welcome screen and under <strong>Settings → Take the tour</strong>, served by Stillpoint itself: no YouTube embed, no third-party player, no tracking, and it never autoplays when Reduced motion is on. Recorded with <code>pnpm walkthrough</code>.</sub></p>
+Stillpoint’s numbers describe the tools in the product—not people’s recovery, behavior, or outcomes.
+
+- **12 feeling families and 68 nuanced words** for noticing how a feeling may fit.
+- **10 gentle practices** in 2-, 5-, 10-, or 20-minute sessions.
+- **15 visual palettes** with adjustable text, high contrast, reduced motion, and discreet mode.
+
+Core recovery records stay on-device by default. Optional community notes and the opt-in map involve external services only after a person chooses to use them; see the [privacy details](#our-privacy-promise).
+
+## Take a look
+
+<p align="center"><a href="https://stillpoint-recovery.vercel.app/"><img src="docs/media/walkthrough.webp" alt="A silent sample-data tour of Today, a daily reading, Meditation, Progress, the private Journal, and dark mode; select to open the live app" width="260"></a></p>
+
+<p align="center"><sub>A self-hosted, silent tour made with sample data. It does not use an embedded video platform and does not autoplay when reduced motion is on.</sub></p>
+
+| Today | The emotional check-in | Journal on this device |
+| --- | --- | --- |
+| <img src="docs/media/01-today.png" alt="Stillpoint Today screen with an illustrative recovery counter, reflection, and progress path" width="210"> | <img src="docs/media/05-privacy.png" alt="Stillpoint private writing screen, explicitly marked as stored on this device" width="210"> | <img src="docs/media/04-progress.png" alt="Stillpoint progress view with a path toward the next milestone and weekly activity dots" width="210"> |
+
+<p align="center"><sub>Illustrative sample profile only—no personal recovery information. <a href="docs/media/library.webp">More: Library</a> · <a href="docs/media/settings.webp">Settings, palettes, and accessibility</a> · <a href="docs/media/03-meditation.png">Meditation</a> · <a href="docs/media/06-dark.png">Dark appearance</a></sub></p>
 
 <details>
 <summary><strong>Optional motion previews</strong> (slow, soft, non-flashing)</summary>
 <p><img src="docs/media/hero.gif" alt="A gentle motion preview of the Stillpoint dashboard and progress ring" width="100%"></p>
 <p><img src="docs/media/breathing.gif" alt="A softly expanding meditation orb with the words at your pace" width="720"></p>
-<p>Both are rendered from source-controlled HTML and CSS in <a href=".github/readme-media/">.github/readme-media/</a>.</p>
+<p>Both previews are rendered from source-controlled HTML and CSS in <a href=".github/readme-media/">.github/readme-media/</a>.</p>
 </details>
 
 ---
-
-## Why Stillpoint
-
-Recovery is personal, and feelings can be layered, changing, or hard to name. Stillpoint makes room for reflection and steady routines instead of turning recovery into a score. There is no leaderboard, guilt loop, forced streak, or pressure to share your story. The core app works without an account or recovery date.
-
-- **Your data stays on your device.** Journals, dates, readings, meditation sessions, and charms are stored in your browser's IndexedDB. There is no account, no cloud sync, no ads, and no analytics. See [Our privacy promise](#our-privacy-promise) for exactly what can leave the device, and when.
-- **Readings you choose, from seven traditions.** Christian, Buddhist, Hindu, Muslim, Jain, Red Road (Native wellbriety), and Spiritual but not religious. Pick one, a few that take turns, or rotate through all of them. Nothing is preselected for you, and a Faith-neutral preset hides Scripture-specific sections without deleting anything.
-- **No streak pressure.** Missing a day never breaks anything. Progress is a gentle path from your start date to the next milestone, with a week of practice shown as simple dots. A quiet day is just a quiet day, and changing your date redraws the path without erasing journals, sessions, or earned charms.
-- **Milestone charms.** Twelve illustrated charms, from First Light to Year of Growth. Today shows the next one ahead, Progress shows the ones you have earned, and the whole collection has its own page.
-- **"I need a moment."** One tap from the menu (and an install shortcut) opens a 90-second pause: name what you feel if that helps, then breathe, ground yourself, write a few words, read a short prayer, or see the trusted people you saved. It is honest about what it is: a pause, not a promise, and not an emergency service.
-- **Meditation studio.** Ten gentle practices in 2, 5, 10, or 20 minute sessions, with pause and resume and three bundled soundscapes. Silent by default.
-- **Works offline, installs like an app.** It is a PWA: add it to your home screen and the app shell and bundled content are cached on your device. Maps and explicitly enabled community notes are optional online features.
-- **A built-in tour, without the tracking.** A 30-second silent walkthrough plays on the welcome screen and in Settings → Take the tour. It is served by Stillpoint itself rather than a video site, loads nothing until it is on screen, has a text description, and waits for you to press Play when Reduced motion is on.
-- **Accessible by design.** Reduced motion, high contrast, an adjustable text size (85% to 130%), discreet mode, full keyboard access, and screen-reader support through labelled controls and text equivalents for every visual. Automated axe and contrast checks run in the test suite, and Lighthouse runs in CI.
-
-## Key features
-
-- **Today** — a live, adjustable (or hideable) day counter, an original daily reflection, optional scripture, and a link to the official NA *Just for Today* reading, plus quick shortcuts to a quiet practice, meetings, and the journal.
-- **90 original daily reflections** — each with a principle, a small practice, and a question to carry. Written for Stillpoint; not presented as fellowship literature. Love a reflection with the heart control and find it again in the Library **Favorites** tab.
-- **A gentle place to get curious about a feeling** — start with a broad emotion, then try words such as melancholy, apathetic, or bored. Read a plain-language definition, decide whether it fits (or stay unsure), and hold up to three feelings together. A journal prompt is optional; there is no diagnosis or “right” answer.
-- **Private journal** — gratitude, emotions, triggers, coping strategies, prayers, milestones, and free writing, with editing, search, and recoverable drafts.
-- **Meditation Studio** — ten gentle practices in 2, 5, 10, or 20 minute sessions, pause and resume, and three bundled soundscapes (rain, woodland, shoreline) with a working volume control. Box Breathing follows a highlighted sphere in phase with the cues.
-- **The Living Garden** — three free, original AI-generated paintings inspired by Van Gogh works, with museum-linked historical context and a separate Stillpoint reading. Download any gift without a streak, milestone, or activity requirement; the images are clearly identified as homages, not Van Gogh originals or member submissions.
-- **90-second Reset and Field Guide** — a brief grounding flow and a private, user-built set of coping notes.
-- **Progress and Journey Collection** — a gentle path to the next milestone, a week of practice, activity, meditation time, personal goals, the charm collection, and a dedicated Tokens tab with interactive AA medallion/NA keytag virtual 3D designs for only the latest reached milestone. These are not official fellowship issuances; editing your recovery date never erases journals, sessions, or earned charms.
-- **Meetings** — an offline, source-linked sample of public AA/NA schedules for Stanislaus, Fresno, Mariposa, and Merced counties, plus one Fresno Food Addicts (FA) listing, with on-device filters and an optional map. Coverage is partial; see [meeting sources](docs/meeting-sources.md) and confirm with official directories.
-- **Make it yours** — fifteen palettes (Stillpoint, Catppuccin, Monokai, Obsidian, Lucide, Ocean Calm, Lavender Haze, Terra Cotta, Meadow, Morning Dawn, Midnight Blue, Rosewater, Alpine Air, Golden Hour, and Slate), accessibility controls, and a matching browser/app icon for the selected theme when saving or installing.
-- **Wayfinding** — on mobile, a circular Home button stays within reach, the header gets out of the way as you scroll down and returns when you scroll up, the side menu opens from the left, and Settings and accessibility options stay at the top right. Mobile destinations can be shown/hidden or expanded/collapsed with motion-aware controls.
-- **Backups you control** — export and restore versioned JSON backups on-device, and opt-in milestone sharing that you preview first.
-- **Optional community notes** — off by default; enable them in Settings if you want a first-class, account-free navigation destination with a separate shared board. Notes are fetched only after you explicitly open the board, and posting is a separate choice (see [Our privacy promise](#our-privacy-promise)).
 
 ## Who it's for
 
